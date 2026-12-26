@@ -15,7 +15,9 @@ Escreva no idioma da pessoa.
 
 ## 1. Investigar
 
-Leia o código que o pedido toca antes de desenhar. Siga o fluxo atual de ponta a ponta, inclusive entre repositórios e submódulos. Leia também, se existirem, `CLAUDE.md`, `GLOSSARY.md`, os ADRs e as notas de contexto da área, e use os nomes que aparecem ali.
+Leia o código que o pedido toca antes de desenhar. Siga o fluxo atual de ponta a ponta, inclusive entre repositórios e submódulos. Leia também, se existirem, `CLAUDE.md`, `GLOSSARY.md` e os ADRs, e use os nomes que aparecem ali.
+
+Antes do código, leia as **notas de contexto**: liste a pasta `contexto/` e abra só as notas do fluxo pedido. Ela fica na raiz do repositório ou, se ele for um submódulo, na raiz do guarda-chuva. As notas dizem onde olhar e o que o código não conta. Se uma nota contradiz o código, vale o código, e a nota precisa de correção na etapa 4.
 
 Se o fluxo cruza vários repositórios, mande um subagente com contexto novo para cada um, todos em paralelo. Cada um devolve o caminho do fluxo, com arquivo e linha.
 
@@ -84,6 +86,33 @@ Quando ela aprovar, mostre uma última vez:
 - **Decidido:** as apostas aceitas e as correções dela, uma por linha;
 - **Fora do escopo:** o que foi descartado na conversa, se houver.
 
-Diga que o próximo passo é `to-spec`, que transforma esta conversa em spec. Para uma mudança pequena, sugira ir direto ao `implement`.
+Depois guarde o contexto, como descrito abaixo, e diga que o próximo passo é `to-spec`, que transforma esta conversa em spec. Para uma mudança pequena, sugira ir direto ao `implement`.
 
-Não escreva código nem spec aqui, e não salve o diagrama em arquivo. Ele serve para alinhar esta mudança e depois é descartado; o que dura vai para a spec.
+Não escreva código nem spec aqui, e não salve o diagrama em arquivo. Ele serve para alinhar esta mudança e depois é descartado; o que dura vai para a spec ou para as notas de contexto.
+
+### Guardar o contexto
+
+Guarde o que faria a próxima conversa sobre este fluxo começar mais adiante. Um fato entra na nota quando passa nos três testes:
+
+- **Custou:** a pessoa precisou explicar ou corrigir, ou você só entendeu depois de cruzar várias partes do código.
+- **Dura:** continua verdade depois desta tarefa.
+- **Vale hoje:** descreve como o sistema funciona agora. A mudança que acabou de ser aprovada ainda não existe, então fica só na spec.
+
+Se nada passar, não escreva nada.
+
+Use um arquivo por fluxo e visão, como `contexto/reservas-hospede.md`. Procure a nota existente antes de criar outra, e crie a pasta se for a primeira.
+
+```markdown
+# Reservas, visão do hóspede
+
+Como o hóspede cria, altera e cancela uma reserva.
+
+- O hóspede só cancela pela api-reservas. O cancelamento feito pelo hotel passa por outro fluxo, no painel-hotel. (`api-reservas/cancelamento`)
+- "Reserva fechada" quer dizer paga, não encerrada. (regra informada, 2026-03)
+```
+
+- Uma linha por fato, com a origem no fim: o lugar no código, ou "regra informada" com o mês.
+- Corrija ou apague a linha que ficou errada em vez de acrescentar outra ao lado.
+- **No máximo 40 linhas por nota.** Se passar, corte o que o código já mostra com clareza ou separe em outro fluxo.
+
+Não peça permissão para gravar e não faça commit. Mostre à pessoa, sob **Guardei no contexto**, as linhas que entraram, mudaram ou saíram, para que ela corrija se quiser.

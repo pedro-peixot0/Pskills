@@ -22,7 +22,7 @@ Não instale junto o plugin do Matt: as skills copiadas dele apareceriam duas ve
 
 Rode `/pedro:setup-matt-pocock-skills` uma vez por repositório, para dizer onde ficam as specs e as tasks. Depois, a cada tarefa:
 
-1. `/pedro:desenhar-solucao <o que mudar>`: a IA investiga e propõe a solução num diagrama, e você corrige.
+1. `/pedro:desenhar-solucao <o que mudar>`: a IA investiga e propõe a solução num diagrama, e você corrige. O que você precisou explicar fica guardado na pasta `contexto/` do seu projeto, e ela lê essas notas na próxima vez.
 2. `/pedro:to-spec`: transforma a conversa em spec.
 3. `/pedro:to-tickets`: corta a spec em tasks verticais, com o que bloqueia cada uma.
 4. `/pedro:implement-spec`: roda um agente por task livre, junta tudo e revisa.
