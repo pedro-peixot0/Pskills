@@ -17,7 +17,7 @@ Escreva no idioma da pessoa.
 
 Leia o código que o pedido toca antes de desenhar. Siga o fluxo atual de ponta a ponta, inclusive entre repositórios e submódulos. Leia também, se existirem, `CLAUDE.md`, `GLOSSARY.md` e os ADRs, e use os nomes que aparecem ali.
 
-Antes do código, leia as **notas de contexto**: liste a pasta `contexto/` e abra só as notas do fluxo pedido. Ela fica na raiz do repositório ou, se ele for um submódulo, na raiz do guarda-chuva. As notas dizem onde olhar e o que o código não conta. Se uma nota contradiz o código, vale o código, e a nota precisa de correção na etapa 4.
+Antes do código, leia as **notas de contexto**: liste a pasta `contexto/` e abra só as notas do fluxo pedido. Ela fica na raiz do repositório ou, se ele for um submódulo, na raiz do guarda-chuva. As notas dizem onde olhar e o que o código não conta. Se uma nota contradiz o código, vale o código, e corrija a nota.
 
 Se o fluxo cruza vários repositórios, mande um subagente com contexto novo para cada um, todos em paralelo. Cada um devolve o caminho do fluxo, com arquivo e linha.
 
@@ -73,6 +73,7 @@ Só pergunte em vez de apostar quando duas leituras do pedido levarem a desenhos
 A pessoa responde do jeito dela: "o 3 vem antes do 2", "A é por hotel", "falta avisar o hóspede". Para cada resposta:
 
 - Se ela afirmar algo que o código contradiz, mostre onde, em uma linha, antes de redesenhar.
+- Se ela explicar como o sistema funciona hoje, grave na nota de contexto na mesma hora, pelas regras de **Guardar o contexto**. Se a conversa parar no meio, a explicação não se perde.
 - Redesenhe o diagrama **inteiro**, já corrigido, com os passos renumerados. Abra com uma linha dizendo o que mudou.
 - Retire a aposta que ela confirmou ou corrigiu. O silêncio sobre uma aposta também conta como aceite, então não a pergunte de novo.
 - O limite de nove passos continua valendo. Detalhe novo substitui ou se junta a um passo; só vira passo se mudar o fluxo.
@@ -86,7 +87,7 @@ Quando ela aprovar, mostre uma última vez:
 - **Decidido:** as apostas aceitas e as correções dela, uma por linha;
 - **Fora do escopo:** o que foi descartado na conversa, se houver.
 
-Depois guarde o contexto, como descrito abaixo, e diga que o próximo passo é `to-spec`, que transforma esta conversa em spec. Para uma mudança pequena, sugira ir direto ao `implement`.
+Depois complete as notas de contexto com o que a investigação revelou, como descrito abaixo, e diga que o próximo passo é `to-spec`, que transforma esta conversa em spec. Para uma mudança pequena, sugira ir direto ao `implement`.
 
 Não escreva código nem spec aqui, e não salve o diagrama em arquivo. Ele serve para alinhar esta mudança e depois é descartado; o que dura vai para a spec ou para as notas de contexto.
 
@@ -115,4 +116,4 @@ Como o hóspede cria, altera e cancela uma reserva.
 - Corrija ou apague a linha que ficou errada em vez de acrescentar outra ao lado.
 - **No máximo 40 linhas por nota.** Se passar, corte o que o código já mostra com clareza ou separe em outro fluxo.
 
-Não peça permissão para gravar e não faça commit. Mostre à pessoa, sob **Guardei no contexto**, as linhas que entraram, mudaram ou saíram, para que ela corrija se quiser.
+Não peça permissão para gravar e não faça commit. No fechamento, mostre à pessoa, sob **Guardei no contexto**, as linhas que entraram, mudaram ou saíram, para que ela corrija se quiser.
