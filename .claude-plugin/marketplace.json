@@ -1,0 +1,12 @@
+{
+  "name": "pedro-skills",
+  "owner": { "name": "Pedro" },
+  "description": "Skills de desenvolvimento do Pedro.",
+  "plugins": [
+    {
+      "name": "pedro",
+      "source": "./",
+      "description": "Do diagrama da solução ao código revisado, com agentes em paralelo."
+    }
+  ]
+}
